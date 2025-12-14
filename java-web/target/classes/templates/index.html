@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora • Exceções (Java/Spring)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Arial, sans-serif; margin: 32px; }
+    .card { max-width: 520px; padding: 20px; border: 1px solid #ddd; border-radius: 12px; }
+    .row { display: flex; gap: 12px; margin: 10px 0; }
+    input, select, button { padding: 10px; font-size: 14px; }
+    input { flex: 1; }
+    button { cursor: pointer; }
+    .ok { margin-top: 14px; padding: 12px; border-radius: 10px; background: #f2f2f2; }
+    .err { margin-top: 14px; padding: 12px; border-radius: 10px; background: #ffe8e8; }
+    small { color: #666; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Calculadora (Java/Spring)</h1>
+    <p><small>Demonstração de try/catch/finally + logging (ex.: divisão por zero).</small></p>
+
+    <form method="post" action="/calc">
+      <div class="row">
+        <input name="a" placeholder="Número A" th:value="${a}" required />
+        <select name="op">
+          <option value="add" th:selected="${op == 'add'}">+</option>
+          <option value="subtract" th:selected="${op == 'subtract'}">-</option>
+          <option value="multiply" th:selected="${op == 'multiply'}">×</option>
+          <option value="divide" th:selected="${op == 'divide'}">/</option>
+        </select>
+        <input name="b" placeholder="Número B" th:value="${b}" required />
+      </div>
+      <button type="submit">Calcular</button>
+    </form>
+
+    <div class="ok" th:if="${result != null}">
+      <strong>Resultado:</strong> <span th:text="${result}"></span>
+    </div>
+
+    <div class="err" th:if="${error != null}">
+      <strong th:text="${error}"></strong>
+    </div>
+  </div>
+</body>
+</html>
