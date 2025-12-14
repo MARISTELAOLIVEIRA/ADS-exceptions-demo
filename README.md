@@ -1,114 +1,93 @@
-Demonstração de Tratamento de Exceções
-Python (Flask) e Java (Spring Boot)
+# Demonstração de Tratamento de Exceções (Python e Java)
 
-Este projeto foi desenvolvido para fins educacionais, com o objetivo de demonstrar o tratamento de exceções em Python e Java, utilizando um exemplo visual e intuitivo: uma calculadora web.
+Projeto educacional que demonstra o tratamento de exceções em duas implementações de uma calculadora web: uma em Python (Flask) e outra em Java (Spring Boot + Thymeleaf).
 
-A aplicação permite forçar erros clássicos, como divisão por zero e entrada inválida, evidenciando:
+## Conteúdo
 
-o uso de try/except em Python
+- Código-fonte da calculadora em Flask: `python-web/`
+- Código-fonte da calculadora em Spring Boot: `java-web/`
 
-o uso de try/catch/finally em Java
+## Estrutura do projeto
 
-o registro de erros por meio de logging
-
-a exibição de mensagens amigáveis ao usuário
-
-Objetivo Educacional
-
-Demonstrar, de forma prática e comparativa, como Python e Java tratam exceções durante a execução de um software, reforçando boas práticas de desenvolvimento e a importância do controle de falhas em sistemas reais.
-
-Estrutura do Projeto
-
+```
 ads-exceptions-demo/
 ├── python-web/   → Calculadora web em Python (Flask)
 └── java-web/     → Calculadora web em Java (Spring Boot + Thymeleaf)
+```
 
-Cada aplicação possui:
+## Objetivo educacional
 
-Interface web simples (HTML)
+Demonstrar, de forma prática e comparativa, como Python e Java tratam exceções, reforçando boas práticas como logging, mensagens amigáveis ao usuário e separação entre erro técnico e mensagem de interface.
 
-Tratamento explícito de exceções
+---
 
-Logging no backend
+## Parte 1 — Python (Flask)
 
-Mensagens claras para o usuário final
+### Funcionalidades
 
-Parte 1 – Python (Flask)
-Funcionalidades
+- Interface web simples (HTML)
+- Operações básicas: `+`, `-`, `*`, `/`
+- Tratamento de exceções: `ValueError`, `ZeroDivisionError`
+- Logging no backend
 
-Interface web de calculadora
+### Como executar
 
-Operações básicas (+, −, ×, ÷)
-
-Tratamento de exceções:
-
-Entrada inválida (ValueError)
-
-Divisão por zero (ZeroDivisionError)
-
-Logging no terminal
-
-Como executar
-
+```bash
 cd python-web
+python3 -m venv venv        # (opcional)
+source venv/bin/activate    # macOS / Linux
 pip3 install -r requirements.txt
 python3 app.py
-http://127.0.0.1:5000
+# Acesse: http://127.0.0.1:5000
+```
 
-Parte 2 – Java (Spring Boot)
-Funcionalidades
+---
 
-Interface web de calculadora
+## Parte 2 — Java (Spring Boot)
 
-Operações básicas (+, −, ×, ÷)
+### Funcionalidades
 
-Tratamento de exceções:
+- Interface web com Thymeleaf
+- Operações básicas: `+`, `-`, `*`, `/`
+- Tratamento de exceções: `NumberFormatException`, `ArithmeticException`
+- Uso de `try / catch / finally` onde aplicável
+- Logging no backend
 
-Entrada inválida (NumberFormatException)
+### Como executar
 
-Divisão por zero (ArithmeticException)
-
-Uso de try / catch / finally
-
-Logging no backend
-
-Como executar
+```bash
 cd java-web
-mvn spring-boot:run
-http://localhost:8080
+./mvnw spring-boot:run   # ou: mvn spring-boot:run
+# Acesse: http://localhost:8080
+```
 
-Exemplos para demonstração
+---
 
-10 ÷ 2 → operação válida
+## Exemplos para demonstração
 
-10 ÷ 0 → erro tratado (divisão por zero)
+- `10 / 2`  → operação válida
+- `10 / 0`  → divisão por zero (erro tratado)
+- `abc / 2` → entrada inválida (erro tratado)
 
-abc ÷ 2 → erro tratado (entrada inválida)
+## Conceitos demonstrados
 
-Conceitos Demonstrados
+- Tratamento de exceções em Python (`try / except`)
+- Tratamento de exceções em Java (`try / catch / finally`)
+- Logging e registro de erros
+- Mensagens amigáveis ao usuário
+- Comparação de abordagens entre linguagens
 
-Tratamento de exceções em Python (try / except)
+---
 
-Tratamento de exceções em Java (try / catch / finally)
+## Contexto acadêmico
 
-Logging como boa prática de desenvolvimento
+Material de apoio para microaula teórico-prática (aprox. 30 minutos)
 
-Mensagens amigáveis ao usuário
+## Referências
 
-Separação entre erro técnico e mensagem de interface
+- DEITEL, Paul; DEITEL, Harvey. Java: Como Programar. Pearson.
+- LUTZ, Mark. Learning Python. O’Reilly Media.
+- ORACLE. Java Documentation – Exceptions.
+- PYTHON SOFTWARE FOUNDATION. Errors and Exceptions.
 
-Comparação entre linguagens diferentes para o mesmo problema
-
-Contexto Acadêmico
-
-Este projeto foi desenvolvido como apoio a uma microaula teórico-prática de 30 minutos, no contexto do Processo Seletivo para Professor de Análise e Desenvolvimento de Sistemas, demonstrando conceitos fundamentais de tratamento de exceções de forma clara, visual e didática.
-
-Referências
-
-DEITEL, Paul; DEITEL, Harvey. Java: Como Programar. Pearson.
-
-LUTZ, Mark. Learning Python. O’Reilly Media.
-
-ORACLE. Java Documentation – Exceptions.
-
-PYTHON SOFTWARE FOUNDATION. Errors and Exceptions.
+---
