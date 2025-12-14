@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculadora • Exceções (Python/Flask)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Arial, sans-serif; margin: 32px; }
+    .card { max-width: 520px; padding: 20px; border: 1px solid #ddd; border-radius: 12px; }
+    .row { display: flex; gap: 12px; margin: 10px 0; }
+    input, select, button { padding: 10px; font-size: 14px; }
+    input { flex: 1; }
+    button { cursor: pointer; }
+    .ok { margin-top: 14px; padding: 12px; border-radius: 10px; background: #f2f2f2; }
+    .err { margin-top: 14px; padding: 12px; border-radius: 10px; background: #ffe8e8; }
+    small { color: #666; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Calculadora (Python/Flask)</h1>
+    <p><small>Demonstração de try/except + logging (ex.: divisão por zero).</small></p>
+
+    <form method="post">
+      <div class="row">
+        <input name="a" placeholder="Número A" value="{{ a }}" required />
+        <select name="op">
+          <option value="add" {% if op=='add' %}selected{% endif %}>+</option>
+          <option value="subtract" {% if op=='subtract' %}selected{% endif %}>-</option>
+          <option value="multiply" {% if op=='multiply' %}selected{% endif %}>×</option>
+          <option value="divide" {% if op=='divide' %}selected{% endif %}>/</option>
+        </select>
+        <input name="b" placeholder="Número B" value="{{ b }}" required />
+      </div>
+
+      <button type="submit">Calcular</button>
+    </form>
+
+    {% if result is not none %}
+      <div class="ok"><strong>Resultado:</strong> {{ result }}</div>
+    {% endif %}
+
+    {% if error %}
+      <div class="err"><strong>{{ error }}</strong></div>
+    {% endif %}
+  </div>
+</body>
+</html>
